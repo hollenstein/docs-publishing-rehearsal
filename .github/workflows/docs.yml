@@ -1,17 +1,17 @@
-# Builds the documentation and publishes one version per release with `mike`,
-# which commits the pages to the branch `gh-pages`:
-#   - pull request: builds only
+# Publishes one version of the documentation per release with `mike`, which
+# commits the pages to the branch `gh-pages`:
 #   - push to `main`: replaces the version `dev`
 #   - release tag (called from release.yml): adds the version and moves `latest`
 #   - started by hand on a branch `docs/X.Y.Z`: replaces X.Y.Z and `latest`
 # Published versions are frozen, except the one that `latest` stands for. `mike`
 # overwrites any version, so the step "Choose the version" refuses the others.
+# It expects releases in ascending order and no pre-releases, because every
+# release tag moves `latest`. The CI workflow builds the site for pull requests
+# and before a release is uploaded to PyPI.
 
 name: Documentation
 on:
   push:
-    branches: ["main"]
-  pull_request:
     branches: ["main"]
   workflow_dispatch:
   workflow_call:
@@ -23,28 +23,8 @@ env:
   UV_LOCKED: "1"
 
 jobs:
-  build:
-    name: Build
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-    - uses: actions/checkout@v6
-
-    - name: Install uv
-      uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
-      with:
-        enable-cache: true
-
-    - name: Get the videos
-      run: uv run --only-group docs scripts/get_docs_videos.py
-
-    - name: Build the site
-      run: uv run --only-group docs zensical build --clean
-
   publish:
     name: Publish
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
