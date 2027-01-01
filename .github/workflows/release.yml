@@ -1,0 +1,23 @@
+# Stands in for a real release workflow: nothing is uploaded anywhere.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-pypi:
+    name: Pretend to publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - run: echo "No upload in the rehearsal."
+
+  docs:
+    name: Documentation
+    needs: publish-pypi
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml
