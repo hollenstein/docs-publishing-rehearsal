@@ -10,7 +10,7 @@ repo_url = "https://github.com/hollenstein/docs-publishing-rehearsal"
 repo_name = "GitHub"
 # A broken link must stop `mike` too, which has no option of its own for this.
 strict = true
-nav = [{ "Home" = "index.md" }, { "Second" = "second.md" }, { "Extra" = "extra.md" }]
+nav = [{ "Home" = "index.md" }, { "Second" = "second.md" }]
 
 [project.theme]
 language = "en"
